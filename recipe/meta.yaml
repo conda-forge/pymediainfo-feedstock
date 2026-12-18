@@ -1,5 +1,5 @@
 {% set name = "pymediainfo" %}
-{% set version = "7.0.1" %}
+{% set version = "8.0.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,12 +7,12 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 0d5df59ecc615e24c56f303b8f651579c6accab7265715e5d429186d7ba21514
+  sha256: ec77eabf7979f49c64e9e9b4014edf1304945bf82760f3b61b2a0b3105d014c7
   patches:
     - no-accented-filename-under-win.patch  # [win]
 
 build:
-  number: 2
+  number: 0
   script: {{ PYTHON }} -m pip install . -vv
 
 requirements:
