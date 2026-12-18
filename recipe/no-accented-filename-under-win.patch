@@ -6,25 +6,10 @@ index 9f4b6d8..0000000
 @@ -1 +0,0 @@
 -This is a test file
 diff --git a/tests/test_pymediainfo.py b/tests/test_pymediainfo.py
-index 804b49c..e5e9224 100644
 --- a/tests/test_pymediainfo.py
 +++ b/tests/test_pymediainfo.py
-@@ -3,6 +3,7 @@
- 
- import json
- import os
-+import sys
- import pathlib
- import pickle
- import tempfile
-@@ -151,6 +152,10 @@ class MediaInfoUnicodeXMLTest(unittest.TestCase):
-         )
- 
- 
-+@pytest.mark.skipif(
-+    sys.platform.startswith("win"),
-+    reason="Accented characters currently not supported by conda-package-handling under Windows platform until conda/conda-package-handling#57 is merged",
-+)
+@@ -169,3 +169,4 @@
++@pytest.mark.skip(reason="Windows conda package omits the accented filename fixture")
  class MediaInfoUnicodeFileNameTest(unittest.TestCase):
-     def setUp(self):
-         self.media_info = MediaInfo.parse(os.path.join(data_dir, "accentué.txt"))
+     def setUp(self) -> None:
+         self.media_info = MediaInfo.parse(data_dir / "accentué.txt")
